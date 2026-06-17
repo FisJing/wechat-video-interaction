@@ -115,14 +115,22 @@ async function autoConnectADBDevices() {
 }
 
 function getDeviceScreenshot(deviceId) {
+    const tempFile = path.join(__dirname, `temp_screen_${Date.now()}.png`);
     try {
-        const tempFile = path.join(__dirname, `temp_screen_${Date.now()}.png`);
         execSync(`${ADB_PATH} -s ${deviceId} exec-out screencap -p > "${tempFile}"`, { timeout: 5000 });
         const imageBuffer = fs.readFileSync(tempFile);
-        fs.unlinkSync(tempFile);
         return imageBuffer.toString('base64');
     } catch (e) {
         return null;
+    } finally {
+        // 无论成功失败，都删除临时文件
+        try {
+            if (fs.existsSync(tempFile)) {
+                fs.unlinkSync(tempFile);
+            }
+        } catch (e) {
+            // 忽略删除错误
+        }
     }
 }
 
