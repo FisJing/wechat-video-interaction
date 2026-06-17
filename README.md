@@ -20,7 +20,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/你的用户名/wechat-video-interaction.git
+git clone https://github.com/FisJing/wechat-video-interaction.git
 
 # 进入项目目录
 cd wechat-video-interaction
