@@ -1,0 +1,32 @@
+{
+  "192.168.31.163:5555": {
+    "alias": "设备1",
+    "description": "微信视频号互动设备",
+    "resolution": {
+      "width": 1080,
+      "height": 2412
+    },
+    "positions": {
+      "discover": [675, 2300],
+      "videoChannel": [326, 500],
+      "likeButton": [960, 2100],
+      "swipeStart": [540, 1800],
+      "swipeEnd": [540, 600]
+    }
+  },
+  "192.168.31.167:5555": {
+    "alias": "设备2",
+    "description": "微信视频号互动设备",
+    "resolution": {
+      "width": 1080,
+      "height": 2412
+    },
+    "positions": {
+      "discover": [675, 2300],
+      "videoChannel": [326, 500],
+      "likeButton": [960, 2100],
+      "swipeStart": [540, 1800],
+      "swipeEnd": [540, 600]
+    }
+  }
+}

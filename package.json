@@ -1,0 +1,21 @@
+{
+  "name": "wechat-video-interaction",
+  "version": "1.0.0",
+  "description": "微信视频号点赞互动自动化系统",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.14.0",
+    "xlsx": "^0.18.5"
+  },
+  "keywords": [
+    "wechat",
+    "video",
+    "interaction",
+    "adb"
+  ],
+  "author": "",
+  "license": "MIT"
+}
