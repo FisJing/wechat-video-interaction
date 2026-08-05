@@ -1,43 +1,47 @@
 # 微信视频号点赞互动系统
 
-一个用于自动化微信视频号点赞互动的系统，支持多设备管理、实时投屏和任务管理。
+自动化微信视频号点赞互动系统，支持多设备管理、实时投屏与任务调度。
 
-## 功能特性
+## ✨ 功能特性
 
-- 📱 **多设备管理** - 支持同时管理多台安卓设备
-- 👍 **自动点赞** - 自动浏览视频并点赞
-- 📺 **实时投屏** - 实时查看设备屏幕画面
-- 📊 **任务管理** - 创建、监控和管理互动任务
-- ⚙️ **灵活配置** - 可配置点赞数量、观看时长等参数
+- 📱 **多设备管理**：同时管理多台安卓设备，批量执行互动任务
+- 👍 **自动点赞**：自动浏览视频并执行点赞/观看，可配置点赞数量与观看时长
+- 📺 **实时投屏**：通过投屏实时查看设备画面，监控任务执行
+- 📊 **任务管理**：创建、监控、停止互动任务，支持任务状态查询
+- 🌐 **Web 控制台**：浏览器访问的管理界面，远程操作
 
-## 系统要求
+## 🏗️ 架构
+
+```
+Web 控制台 (浏览器)  ──>  Node.js Server  ──>  ADB  ──>  安卓设备矩阵
+                               |
+                               +-- interaction_engine (互动引擎)
+                               +-- 任务调度 / 状态管理
+```
+
+## 🚀 快速开始
+
+### 前置要求
 
 - Node.js >= 14.0.0
-- ADB (Android Debug Bridge)
-- 安卓设备（已开启USB调试）
+- ADB（Android Debug Bridge）
+- 安卓设备（已开启 USB 调试）
 
-## 安装
+### 安装
 
 ```bash
-# 克隆仓库
 git clone https://github.com/FisJing/wechat-video-interaction.git
-
-# 进入项目目录
 cd wechat-video-interaction
-
-# 安装依赖
 npm install
 ```
 
-## 配置
+### 配置
 
-1. 确保ADB已安装并配置到系统环境变量
-2. 确保设备已开启USB调试模式
-3. 修改 `device-config.json` 配置设备信息
+1. 确认 ADB 已加入系统环境变量
+2. 设备开启 USB 调试并连接
+3. 编辑 `device-config.json` 配置设备信息
 
-## 使用方法
-
-### 启动服务器
+### 启动
 
 ```bash
 npm start
@@ -45,41 +49,38 @@ npm start
 node server.js
 ```
 
-### 访问Web界面
+浏览器访问 http://localhost:3001
 
-打开浏览器访问：http://localhost:3001
+## 📡 API 接口
 
-### API接口
+| 方法 | 路径 | 说明 |
+| --- | --- | --- |
+| GET | /api/devices | 获取设备列表 |
+| POST | /api/task | 创建互动任务 |
+| GET | /api/tasks | 获取任务列表 |
+| GET | /api/task/:taskId | 获取任务状态 |
+| DELETE | /api/task/:taskId | 停止任务 |
 
-- `GET /api/devices` - 获取设备列表
-- `POST /api/task` - 创建互动任务
-- `GET /api/tasks` - 获取任务列表
-- `GET /api/task/:taskId` - 获取任务状态
-- `DELETE /api/task/:taskId` - 停止任务
-
-## 项目结构
+## 📁 项目结构
 
 ```
 wechat-video-interaction/
-├── server.js              # 主服务器文件
+├── server.js              # 主服务器
 ├── interaction_engine.js  # 互动引擎
 ├── device-config.json     # 设备配置
-├── package.json          # 项目依赖
-├── web/                  # Web界面
+├── web/                   # Web 界面
 │   └── index.html
-└── logs/                 # 日志目录
+└── logs/                  # 日志目录
 ```
 
-## 注意事项
+## 🛠️ 技术栈
 
-- 本项目仅供学习和研究使用
-- 请遵守微信用户协议和相关法律法规
-- 不要用于商业用途或大规模自动化操作
+Node.js · ADB · Scrcpy · Web 控制台
 
-## 许可证
+## ⚠️ 注意事项
 
-MIT License
+本项目仅供学习研究，请遵守微信用户协议与相关法律法规，勿用于商业或大规模自动化。
 
-## 作者
+## 📄 License
 
-Lremi
+MIT
